@@ -22,7 +22,8 @@ socket.on("searching", ({ size, others }) => {
 socket.on("state", (state) => {
   renderer.show(state);
   $("solo").hidden = true;
-  $("pass").hidden = state.over || state.you !== state.turn;
+  $("pass").hidden = state.over;
+  $("pass").disabled = state.you !== state.turn;
   $("status").textContent = describeGame(state);
   $("error").textContent = "";
 });
