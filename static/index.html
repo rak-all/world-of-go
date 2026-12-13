@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- TODO -->
+  <title>World of Go</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" type="image/png" href="/static/logo.png">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <img src="/static/logo.png" alt="" width="69" height="69">
+      <span>World of Go</span>
+    </a>
+    <nav>
+      <button type="button" id="playTab">Грати</button>
+      <button type="button" id="rulesTab">Про гру го</button>
+      <button type="button" id="aboutTab">Про сайт</button>
+    </nav>
+  </header>
+
+
+  <section id="play">
+    <form id="form">
+      <input id="nickname" placeholder="Нікнейм" maxlength="34">
+      <select id="size">
+        <option value="9x9">9×9</option>
+        <option value="13x13">13×13</option>
+        <option value="19x19">19×19</option>
+      </select>
+      <button>Шукати гру</button>
+    </form>
+
+    <p id="status">Введіть нікнейм і оберіть розмір дошки.</p>
+    <button id="solo" hidden>Грати проти себе</button>
+    <button id="pass" hidden>Пас</button>
+    <p id="error"></p>
+    <canvas id="board" width="1000" height="1000" hidden></canvas>
+  </section>
+
+
+  <section id="rules" hidden>
+    <h2>Про гру го</h2>
+    <iframe
+      src="https://uk.wikipedia.org/wiki/%D2%90%D0%BE_(%D0%B3%D1%80%D0%B0)"
+      width="100%"
+      height="600"
+      style="border: 1px solid #ccc; border-radius: 8px;"><!-- TODO -->
+    </iframe>
+  </section>
+
+
+  <section id="about" hidden>
+    <h2>Про сайт</h2> <!-- TODO -->
+    <p>Онлайн гра го для двох гравців або проти самого себе.</p>
+    <p>Сервер написано на Python (Flask і SocketIO), сторінку на HTML, JavaScript, дошка малюється у canvas.</p>
+    <p>Сайт недопрацьований! Гра не знає про фортеці, камені на території суперника і не рахує полонених.</p>
+    <p><a href="https://github.com/rak-all/world-of-go">GitHub</a></p>
+  </section>
+
+  <!-- TODO -->
+  <script src="https://cdn.socket.io/4.8.4/socket.io.min.js" integrity="sha384-fBrXvbDtHoeKWJ/hcA6M+YGueiDW+h45I7V6F2kD1S8bOkrF9rZYPLVkCR6BLR/1" crossorigin="anonymous"></script>
+  <script type="module" src="/static/script.js"></script>
+</body>
+</html>
