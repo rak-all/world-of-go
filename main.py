@@ -10,7 +10,7 @@ from lobby import Lobby
 SIZES: tuple[Size, ...] = ((9, 9), (13, 13), (19, 19))
 
 app = Flask(__name__)
-socketio = SocketIO(app)
+socketio = SocketIO(app, cors_allowed_origins=os.getenv("ORIGIN"))
 
 lock = Lock()
 lobby = Lobby(socketio)
